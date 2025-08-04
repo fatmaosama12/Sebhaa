@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>سبحة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        background: #f0f4f8;
+        overflow-x: hidden;
+        margin: 0;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(10px);
+        border: 2px solid #000000; /* أسود */
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); /* ظل أسود */
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .glass-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+      }
+      .counter-circle {
+        transition: transform 0.2s ease;
+        background: linear-gradient(
+          135deg,
+          #000000,
+          #434343
+        ); /* تدرج من الأسود */
+      }
+      .counter-circle:active {
+        transform: scale(0.95);
+      }
+      .ornament {
+        position: absolute;
+        opacity: 0.2;
+        pointer-events: none;
+      }
+      .ornament-top {
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 120px;
+        background: url("https://www.transparenttextures.com/patterns/arabesque.png");
+      }
+      .ornament-bottom {
+        bottom: 0;
+        right: 0;
+        width: 100%;
+        height: 120px;
+        background: url("https://www.transparenttextures.com/patterns/arabesque.png");
+      }
+      @media (max-width: 640px) {
+        .container {
+          padding: 1rem;
+        }
+        .counter-circle {
+          width: 6rem;
+          height: 6rem;
+          font-size: 2rem;
+        }
+        .buttons {
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+        img {
+          width: 9rem;
+          height: 9rem;
+        }
+        h1 {
+          font-size: 1.75rem;
+        }
+        h2 {
+          font-size: 1.5rem;
+        }
+        h3 {
+          font-size: 1.25rem;
+        }
+        .glass-card p {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen font-sans relative">
+    <!-- زخارف خلفية -->
+    <div class="ornament ornament-top"></div>
+    <div class="ornament ornament-bottom"></div>
+
+    <div
+      class="container mx-auto p-4 sm:p-8 w-full max-w-none relative z-10 flex flex-col items-center"
+    >
+      <!-- صورة المتوفي -->
+      <div class="mb-6 text-center">
+        <div class="relative inline-block">
+          <img
+            src="Screenshot 2025-08-05 013519.png"
+            alt="صورة المتوفي"
+            class="w-52 h-52 sm:w-56 sm:h-56 rounded-full border-4 border-black shadow-lg mx-auto"
+          />
+          <div
+            class="absolute inset-0 rounded-full border-4 border-gray-500 opacity-50 animate-pulse"
+          ></div>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-bold text-gray-800 mt-6">
+          اشرف سالم عبدالرحيم
+        </h1>
+        <h1 class="text-3xl sm:text-4xl font-bold text-gray-800 mt-6">
+          عصام سالم عبدالرحيم
+        </h1>
+        
+      </div>
+
+      <!-- عداد التسبيح -->
+      <div class="flex justify-center items-center mb-8">
+        <div
+          class="counter-circle text-white text-5xl sm:text-6xl font-bold w-32 h-32 sm:w-40 sm:h-40 rounded-full flex items-center justify-center shadow-xl border-4 border-gray-200"
+        >
+          <span id="counter">0</span>
+        </div>
+      </div>
+
+      <!-- أزرار التسبيح -->
+      <div
+        class="buttons flex flex-col sm:flex-row justify-center gap-4 mb-8 w-full sm:w-auto items-center"
+      >
+        <button
+          id="incrementBtn"
+          class="bg-black text-white px-6 py-3 rounded-full hover:bg-gray-800 transition duration-300 font-semibold w-full sm:w-auto"
+        >
+          تسبيح
+        </button>
+        <button
+          id="resetBtn"
+          class="bg-gray-200 text-gray-900 px-6 py-3 rounded-full hover:bg-gray-300 transition duration-300 font-semibold w-full sm:w-auto"
+        >
+          إعادة تعيين
+        </button>
+      </div>
+
+      <!-- الأدعية -->
+      <div class="space-y-4 mb-8 w-full max-w-2xl">
+        <h2 class="text-xl sm:text-2xl font-semibold text-gray-800 text-center">
+          أدعية للمتوفي
+        </h2>
+        <div class="glass-card p-4 rounded-lg">
+          <p class="text-gray-800 text-base sm:text-lg">
+            اللهم اغفر له وارحمه وعافه واعف عنه، وأكرم نزله، ووسع مدخله، واغسله
+            بالماء والثلج والبرد.
+          </p>
+        </div>
+        <div class="glass-card p-4 rounded-lg">
+          <p class="text-gray-800 text-base sm:text-lg">
+            اللهم اجعل قبره روضة من رياض الجنة، ولا تجعله حفرة من حفر النار.
+          </p>
+        </div>
+        <div class="glass-card p-4 rounded-lg">
+          <p class="text-gray-800 text-base sm:text-lg">
+            اللهم نور له قبره، وآنس وحشته، وثبته عند السؤال.
+          </p>
+        </div>
+        <div class="glass-card p-4 rounded-lg">
+          <p class="text-gray-800 text-base sm:text-lg">
+            اللهم ابدله دارًا خيرًا من داره، وأهلًا خيرًا من أهله، وأدخله الجنة
+            بغير حساب.
+          </p>
+        </div>
+        <div class="glass-card p-4 rounded-lg">
+          <p class="text-gray-800 text-base sm:text-lg">
+            اللهم اجعل عن يمينه نورًا، وعن شماله نورًا، ومن فوقه نورًا، ومن تحته
+            نورًا.
+          </p>
+        </div>
+        <div class="glass-card p-4 rounded-lg">
+          <p class="text-gray-800 text-base sm:text-lg">
+            اللهم ارحم موتانا وموتى المسلمين، واغفر لهم وتجاوز عن سيئاتهم.
+          </p>
+        </div>
+        <div class="glass-card p-4 rounded-lg">
+          <p class="text-gray-800 text-base sm:text-lg">
+            اللهم اجمعنا وإياه في جنات النعيم، واجعل له في كل خطوة رحمة ومغفرة.
+          </p>
+        </div>
+        <div class="glass-card p-4 rounded-lg">
+          <p class="text-gray-800 text-base sm:text-lg">
+            اللهم ارفع درجاته في المهديين، واخلفه في عقبه في الغابرين.
+          </p>
+        </div>
+        <div class="glass-card p-4 rounded-lg">
+          <p class="text-gray-800 text-base sm:text-lg">
+            اللهم اجعل له من كل ضيق مخرجًا، ومن كل هم فرجًا، وارزقه الفردوس
+            الأعلى.
+          </p>
+        </div>
+        <div class="glass-card p-4 rounded-lg">
+          <p class="text-gray-800 text-base sm:text-lg">
+            اللهم وسع له في قبره، واجعله في نعيم دائم لا ينقطع.
+          </p>
+        </div>
+        <div class="glass-card p-4 rounded-lg">
+          <p class="text-gray-800 text-base sm:text-lg">
+            اللهم اجعل له شفاعة النبي صلى الله عليه وسلم، وأسكنه فسيح جناتك.
+          </p>
+        </div>
+      </div>
+
+      <!-- سور القرآن -->
+      <div class="space-y-4 w-full max-w-2xl">
+        <h2 class="text-xl sm:text-2xl font-semibold text-gray-800 text-center">
+          صدقة قرآنية للمتوفي
+        </h2>
+        <div class="quran-card p-4 rounded-lg">
+          <h3
+            class="text-lg sm:text-xl font-semibold text-gray-800 text-center"
+          >
+            آية من سورة آل عمران
+          </h3>
+          <p class="text-gray-800 text-base sm:text-lg">
+            كُلُّ نَفْسٍ ذَآئِقَةُ ٱلْمَوْتِ ۗ وَإِنَّمَا تُوَفَّوْنَ
+            أُجُورَكُمْ يَوْمَ ٱلْقِيَٰمَةِ ۖ فَمَن زُحْزِحَ عَنِ ٱلنَّارِ
+            وَأُدْخِلَ ٱلْجَنَّةَ فَقَدْ فَازَ ۗ وَمَا ٱلْحَيَوٰةُ ٱلدُّنْيَآ
+            إِلَّا مَتَٰعُ ٱلْغُرُورِ ﴿١٨٥﴾
+          </p>
+        </div>
+        <div class="quran-card p-4 rounded-lg">
+          <h3
+            class="text-lg sm:text-xl font-semibold text-gray-800 text-center"
+          >
+            آيات من سورة الفجر
+          </h3>
+          <p class="text-gray-800 text-base sm:text-lg">
+            يَٰٓأَيَّتُهَا ٱلنَّفْسُ ٱلْمُطْمَئِنَّةُ ﴿٢٧﴾ ٱرْجِعِىٓ إِلَىٰ
+            رَبِّكِ رَاضِيَةً مَّرْضِيَّةً ﴿٢٨﴾ فَٱدْخُلِى فِى عِبَٰدِى ﴿٢٩﴾
+            وَٱدْخُلِى جَنَّتِى ﴿٣٠﴾
+          </p>
+        </div>
+        <div class="quran-card p-4 rounded-lg">
+          <h3
+            class="text-lg sm:text-xl font-semibold text-gray-800 text-center"
+          >
+            سورة الفاتحة
+          </h3>
+          <p class="text-gray-800 text-base sm:text-lg">
+            بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ﴿١﴾ ٱلْحَمْدُ لِلَّهِ رَبِّ
+            ٱلْعَٰلَمِينَ ﴿٢﴾ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ﴿٣﴾ مَٰلِكِ يَوْمِ
+            ٱلدِّينِ ﴿٤﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾ ٱهْدِنَا
+            ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ ﴿ٶ﴾ صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ
+            عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ ﴿ٷ﴾
+          </p>
+        </div>
+        <div class="quran-card p-4 rounded-lg">
+          <h3
+            class="text-lg sm:text-xl font-semibold text-gray-800 text-center"
+          >
+            سورة الإخلاص
+          </h3>
+          <p class="text-gray-800 text-base sm:text-lg">
+            بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ﴿١﴾ قُلْ هُوَ ٱللَّهُ أَحَدٌ
+            ﴿٢﴾ ٱللَّهُ ٱلصَّمَدُ ﴿٣﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿ٴ﴾ وَلَمْ
+            يَكُن لَّهُۥ كُفُوًا أَحَدٌ ﴿ٵ﴾
+          </p>
+        </div>
+        <div class="quran-card p-4 rounded-lg">
+          <h3
+            class="text-lg sm:text-xl font-semibold text-gray-800 text-center"
+          >
+            سورة الفلق
+          </h3>
+          <p class="text-gray-800 text-base sm:text-lg">
+            بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ﴿١﴾ قُلْ أَعُوذُ بِرَبِّ
+            ٱلْفَلَقِ ﴿٢﴾ مِن شَرِّ مَا خَلَقَ ﴿٣﴾ وَمِن شَرِّ غَاسِقٍ إِذَا
+            وَقَبَ ﴿ٴ﴾ وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ ﴿ٵ﴾ وَمِن شَرِّ
+            حَاسِدٍ إِذَا حَسَدَ ﴿ٶ﴾
+          </p>
+        </div>
+        <div class="quran-card p-4 rounded-lg">
+          <h3
+            class="text-lg sm:text-xl font-semibold text-gray-800 text-center"
+          >
+            سورة الناس
+          </h3>
+          <p class="text-gray-800 text-base sm:text-lg">
+            بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ﴿١﴾ قُلْ أَعُوذُ بِرَبِّ
+            ٱلنَّاسِ ﴿٢﴾ مَلِكِ ٱلنَّاسِ ﴿٣﴾ إِلَٰهِ ٱلنَّاسِ ﴿ٴ﴾ مِن شَرِّ
+            ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ﴿ٵ﴾ ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ
+            ﴿ٶ﴾ مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ ﴿ٷ﴾
+          </p>
+        </div>
+        <div class="quran-card p-4 rounded-lg">
+          <h3
+            class="text-lg sm:text-xl font-semibold text-gray-800 text-center"
+          >
+            سورة الكافرون
+          </h3>
+          <p class="text-gray-800 text-base sm:text-lg">
+            بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ﴿١﴾ قُلْ يَٰٓأَيُّهَا
+            ٱلْكَٰفِرُونَ ﴿٢﴾ لَآ أَعْبُدُ مَا تَعْبُدُونَ ﴿٣﴾ وَلَآ أَنتُمْ
+            عَٰبِدُونَ مَآ أَعْبُدُ ﴿ٴ﴾ وَلَآ أَنَا۠ عَابِدٌ مَّا عَبَدتُّمْ
+            ﴿ٵ﴾ وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ ﴿ٶ﴾ لَكُمْ دِينُكُمْ
+            وَلِىَ دِينِ ﴿ٷ﴾
+          </p>
+        </div>
+        <div class="quran-card p-4 rounded-lg">
+          <h3
+            class="text-lg sm:text-xl font-semibold text-gray-800 text-center"
+          >
+            سورة النصر
+          </h3>
+          <p class="text-gray-800 text-base sm:text-lg">
+            بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ﴿١﴾ إِذَا جَآءَ نَصْرُ
+            ٱللَّهِ وَٱلْفَتْحُ ﴿٢﴾ وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ
+            ٱللَّهِ أَفْوَاجًا ﴿٣﴾ فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ
+            إِنَّهُۥ كَانَ تَوَّابًا ﴿ٴ﴾
+          </p>
+        </div>
+      </div>
+
+      <!-- رسالة ختامية -->
+      <p class="text-sm text-gray-600 mt-8 text-center">
+        كل تسبيحة ودعاء وقراءة هدية لروح الفقيد، نسأل الله القبول.
+      </p>
+    </div>
+
+    <script>
+      let counter = 0;
+      const counterDisplay = document.getElementById("counter");
+      const incrementBtn = document.getElementById("incrementBtn");
+      const resetBtn = document.getElementById("resetBtn");
+
+      incrementBtn.addEventListener("click", () => {
+        counter++;
+        counterDisplay.textContent = counter;
+      });
+
+      resetBtn.addEventListener("click", () => {
+        counter = 0;
+        counterDisplay.textContent = counter;
+      });
+    </script>
+  </body>
+</html>
